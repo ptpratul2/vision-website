@@ -10,7 +10,8 @@ export default function PrivacyPolicyPage() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-1">
             <div className="w-8 h-8 flex items-center justify-center relative">
-              <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain" />
+              {/* <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain" /> */}
+              <img src="/vision-logo.png" alt="Vision Logo" className="w-full h-full object-contain" />
             </div>
             <div className="z-10 ml-2 mt-1">
               <span className="text-lg font-extrabold tracking-tight text-slate-800 leading-none">
@@ -140,7 +141,8 @@ export default function PrivacyPolicyPage() {
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-1 opacity-75">
             <div className="w-5 h-5 flex items-center justify-center relative">
-              <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain grayscale" />
+              {/* <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain grayscale" /> */}
+              <img src="/vision-logo.png" alt="Vision Logo" className="w-full h-full object-contain grayscale" />
             </div>
             <span className="font-bold leading-none ml-1">Vision</span>
           </div>

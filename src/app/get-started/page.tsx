@@ -169,7 +169,11 @@ export default function GetStartedPage() {
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <nav className="border-b border-slate-200 bg-white px-6 py-4">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
-          <a href="/" className="text-xl font-extrabold tracking-tight">Vision</a>
+          {/* <a href="/" className="text-xl font-extrabold tracking-tight">Vision</a> */}
+          <a href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+            <img src="/vision-logo.png" alt="Vision Logo" className="h-8 w-8 object-contain" />
+            <span>Vision</span>
+          </a>
           <div className="flex items-center gap-5">
             <a href="/account" className="text-sm font-semibold text-slate-600">Account</a>
             <a href="/#download" className="text-sm font-semibold text-cyan-700">Get the app</a>

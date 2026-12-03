@@ -350,8 +350,13 @@ export default function App() {
       <nav className="sticky top-0 z-40 bg-slate-50/80 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-8 py-3.5 transition-all">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-1">
+            {/*
             <div className="w-10 h-10 flex items-center justify-center relative -mt-2">
               <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]" />
+            </div>
+            */}
+            <div className="w-10 h-10 flex items-center justify-center relative">
+              <img src="/vision-logo.png" alt="Vision Logo" className="w-full h-full object-contain" />
             </div>
             <div className="z-10 ml-2 mt-1">
               <span className="text-xl font-extrabold tracking-tight text-slate-800 leading-none">
@@ -379,11 +384,20 @@ export default function App() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
+            {/*
             <button
               onClick={() => setShowQrModal(true)}
               className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-300/80 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:border-slate-500 transition-all cursor-pointer"
             >
               <QrCode className="w-4 h-4 text-cyan-600" />
+              Scan QR
+            </button>
+            */}
+            <button
+              onClick={() => setShowQrModal(true)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-300/80 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:border-amber-500/60 transition-all cursor-pointer"
+            >
+              <QrCode className="w-4 h-4 text-amber-600" />
               Scan QR
             </button>
             <a
@@ -398,9 +412,21 @@ export default function App() {
             >
               Get started
             </a>
+            {/*
             <a
               href="#download"
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-xs hover:brightness-110 shadow-lg shadow-emerald-500/30 transition-all relative overflow-hidden group"
+            >
+              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2.5s_linear_infinite]" />
+              <span className="relative z-10 flex items-center gap-2">
+                <Download className="w-4 h-4" />
+                Get Vision App
+              </span>
+            </a>
+            */}
+            <a
+              href="#download"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] text-white font-bold text-xs hover:brightness-110 shadow-lg shadow-amber-500/30 transition-all relative overflow-hidden group"
             >
               <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2.5s_linear_infinite]" />
               <span className="relative z-10 flex items-center gap-2">
@@ -456,10 +482,19 @@ export default function App() {
             >
               Get started
             </a>
+            {/*
             <a
               href="#download"
               onClick={() => setMobileMenuOpen(false)}
               className="px-2 py-2 rounded-lg bg-emerald-500 text-white font-bold text-sm text-center mb-1"
+            >
+              Download App
+            </a>
+            */}
+            <a
+              href="#download"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-2 py-2 rounded-lg bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] text-white font-bold text-sm text-center mb-1"
             >
               Download App
             </a>
@@ -491,7 +526,12 @@ export default function App() {
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-slate-900 via-slate-800 to-slate-500 tracking-tight leading-[1.1] mb-6 min-h-[140px] sm:min-h-[120px] lg:min-h-[150px]">
               Streamline <br className="hidden sm:block" />
+              {/*
               <span key={wordIndex} className="inline-block pb-2 pr-1 text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-teal-500 to-emerald-500 animate-[fadeInUp_0.5s_ease-out]">
+                {rotatingWords[wordIndex]}
+              </span>
+              */}
+              <span key={wordIndex} className="inline-block pb-2 pr-1 text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] animate-[fadeInUp_0.5s_ease-out]">
                 {rotatingWords[wordIndex]}
               </span>
               <br />
@@ -505,6 +545,7 @@ export default function App() {
 
             {/* Download Buttons Group */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+              {/*
               <a
                 href="https://play.google.com/store/apps/details?id=in.octavision.vision"
                 target="_blank"
@@ -522,10 +563,28 @@ export default function App() {
                   </div>
                 </div>
               </a>
+              */}
+              <a
+                href="https://play.google.com/store/apps/details?id=in.octavision.vision"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] text-white font-bold text-sm hover:brightness-110 shadow-xl shadow-amber-500/30 transition-all group relative overflow-hidden"
+              >
+                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2.5s_linear_infinite]" />
+                <div className="relative z-10 flex items-center justify-center gap-3">
+                  <Smartphone className="w-5 h-5 text-white" />
+                  <div className="text-left">
+                    <div className="text-[10px] leading-tight opacity-80 uppercase tracking-wider font-semibold">
+                      Download for
+                    </div>
+                    <div className="text-sm font-extrabold leading-none">Android APK / Play Store</div>
+                  </div>
+                </div>
+              </a>
 
               <button
                 onClick={() => triggerDownloadNotice('iOS App Store')}
-                className="w-full sm:w-auto flex items-center justify-center px-6 py-3.5 rounded-xl bg-white border border-slate-300/80 hover:border-cyan-500/50 text-slate-900 font-medium text-sm hover:bg-slate-100/80 transition-all shadow-md group"
+                className="w-full sm:w-auto flex items-center justify-center px-6 py-3.5 rounded-xl bg-white border border-slate-300/80 hover:border-amber-500/50 text-slate-900 font-medium text-sm hover:bg-slate-100/80 transition-all shadow-md group"
               >
                 <div className="text-center sm:text-left">
                   <div className="text-[10px] text-slate-400 leading-tight uppercase tracking-wider">Download on</div>
@@ -533,9 +592,18 @@ export default function App() {
                 </div>
               </button>
 
+              {/*
               <button
                 onClick={() => setShowQrModal(true)}
                 className="p-3.5 rounded-xl bg-white/80 border border-slate-200 hover:border-slate-400 text-cyan-600 hover:text-slate-900 transition-all cursor-pointer"
+                title="Scan QR to download"
+              >
+                <QrCode className="w-5 h-5" />
+              </button>
+              */}
+              <button
+                onClick={() => setShowQrModal(true)}
+                className="p-3.5 rounded-xl bg-white/80 border border-slate-200 hover:border-amber-500/50 text-amber-600 hover:text-slate-900 transition-all cursor-pointer"
                 title="Scan QR to download"
               >
                 <QrCode className="w-5 h-5" />
@@ -588,8 +656,13 @@ export default function App() {
                   {/* App Bar (Vision Logo + Avatar) */}
                   <div className="px-5 py-3 flex items-center justify-between">
                     <div className="flex items-center gap-1">
+                      {/*
                       <div className="w-8 h-8 flex items-center justify-center relative -mt-2">
                         <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain drop-shadow-[0_0_5px_rgba(6,182,212,0.4)]" />
+                      </div>
+                      */}
+                      <div className="w-8 h-8 flex items-center justify-center relative">
+                        <img src="/vision-logo.png" alt="Vision Logo" className="w-full h-full object-contain" />
                       </div>
                       <span className="text-l font-bold text-slate-900 tracking-tight leading-none z-10 ml-1">Vision</span>
                     </div>
@@ -635,6 +708,7 @@ export default function App() {
                           : 'Ready to start your day?'}
                       </div>
 
+                      {/*
                       <button
                         onClick={() => {
                           setIsCheckedIn(!isCheckedIn);
@@ -646,6 +720,23 @@ export default function App() {
                           isCheckedIn
                             ? 'bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30'
                             : 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-emerald-500/20'
+                        }`}
+                      >
+                        <ArrowRight className={`w-4 h-4 ${isCheckedIn ? 'rotate-180' : ''}`} />
+                        <span>{isCheckedIn ? 'Check Out' : 'Check In'}</span>
+                      </button>
+                      */}
+                      <button
+                        onClick={() => {
+                          setIsCheckedIn(!isCheckedIn);
+                          if (!isCheckedIn) {
+                            setCheckInTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+                          }
+                        }}
+                        className={`w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 ${
+                          isCheckedIn
+                            ? 'bg-rose-500/20 border border-rose-500/40 text-rose-500 hover:bg-rose-500/30'
+                            : 'bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] hover:brightness-110 text-white shadow-amber-500/25'
                         }`}
                       >
                         <ArrowRight className={`w-4 h-4 ${isCheckedIn ? 'rotate-180' : ''}`} />
@@ -834,7 +925,12 @@ export default function App() {
           </div>
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
             Everything your team needs, right inside{' '}
+            {/*
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-500 pb-1">
+              Vision.
+            </span>
+            */}
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] pb-1">
               Vision.
             </span>
           </h2>
@@ -933,7 +1029,12 @@ export default function App() {
               {filterCategory === 'all' ? (
                 <>
                   Every Quick Action inside the{' '}
+                  {/*
                   <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-500 pb-1">
+                    Vision App.
+                  </span>
+                  */}
+                  <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] pb-1">
                     Vision App.
                   </span>
                 </>
@@ -946,7 +1047,12 @@ export default function App() {
                     { label: 'Finance', key: 'finance' },
                     { label: 'Support', key: 'support' }
                   ].find((t) => t.key === filterCategory)?.label}{' '}
+                  {/*
                   <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-500 pb-1">
+                    Modules.
+                  </span>
+                  */}
+                  <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] pb-1">
                     Modules.
                   </span>
                 </>
@@ -966,9 +1072,10 @@ export default function App() {
               <button
                 key={tab.key}
                 onClick={() => setFilterCategory(tab.key)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   filterCategory === tab.key
-                    ? 'bg-cyan-500 text-white shadow-md shadow-cyan-500/20'
+                    /* ? 'bg-cyan-500 text-white shadow-md shadow-cyan-500/20' */
+                    ? 'bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] text-white shadow-md shadow-amber-500/20'
                     : 'bg-white border border-slate-200 text-slate-400 hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
@@ -1106,9 +1213,18 @@ export default function App() {
             <Smartphone className="w-8 h-8 text-white" />
           </div>
 
+          {/*
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
             Get the{' '}
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-500 pb-1">
+              Vision App
+            </span>{' '}
+            on Your Phone Today.
+          </h2>
+          */}
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+            Get the{' '}
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] pb-1">
               Vision App
             </span>{' '}
             on Your Phone Today.
@@ -1119,11 +1235,25 @@ export default function App() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+            {/*
             <a
               href="https://play.google.com/store/apps/details?id=in.octavision.vision"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-extrabold text-sm hover:brightness-110 shadow-xl shadow-emerald-500/25 transition-all group relative overflow-hidden"
+            >
+              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2.5s_linear_infinite]" />
+              <div className="relative z-10 flex items-center justify-center gap-3">
+                <Download className="w-5 h-5" />
+                <span>Download on Google Play</span>
+              </div>
+            </a>
+            */}
+            <a
+              href="https://play.google.com/store/apps/details?id=in.octavision.vision"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] text-white font-extrabold text-sm hover:brightness-110 shadow-xl shadow-amber-500/25 transition-all group relative overflow-hidden"
             >
               <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2.5s_linear_infinite]" />
               <div className="relative z-10 flex items-center justify-center gap-3">
@@ -1139,9 +1269,18 @@ export default function App() {
               <span>Download iOS App</span>
             </button>
 
+            {/*
             <button
               onClick={() => setShowQrModal(true)}
               className="flex items-center gap-2 px-5 py-4 rounded-xl bg-white border border-slate-200 text-cyan-600 hover:text-slate-900 transition-all text-sm font-semibold cursor-pointer"
+            >
+              <QrCode className="w-5 h-5" />
+              <span>Scan QR Code</span>
+            </button>
+            */}
+            <button
+              onClick={() => setShowQrModal(true)}
+              className="flex items-center gap-2 px-5 py-4 rounded-xl bg-white border border-slate-200 hover:border-amber-500/50 text-amber-600 hover:text-slate-900 transition-all text-sm font-semibold cursor-pointer"
             >
               <QrCode className="w-5 h-5" />
               <span>Scan QR Code</span>
@@ -1222,8 +1361,13 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 text-slate-400 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-1">
+            {/*
             <div className="w-8 h-8 flex items-center justify-center relative -mt-2">
               <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain" />
+            </div>
+            */}
+            <div className="w-8 h-8 flex items-center justify-center relative">
+              <img src="/vision-logo.png" alt="Vision Logo" className="w-full h-full object-contain" />
             </div>
             <span className="text-base font-bold text-slate-400 leading-none z-10 ml-1">Vision </span>
           </div>
