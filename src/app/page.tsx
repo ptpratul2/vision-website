@@ -378,6 +378,12 @@ export default function App() {
             <a href="#pricing" className="hover:text-cyan-600 transition-colors">
               Pricing
             </a>
+            <a href="/docs" className="hover:text-cyan-600 transition-colors">
+              Docs
+            </a>
+            <a href="/support" className="hover:text-cyan-600 transition-colors">
+              Support
+            </a>
             <a href="#contact" className="hover:text-cyan-600 transition-colors">
               Contact Us
             </a>
@@ -497,6 +503,20 @@ export default function App() {
               className="px-2 py-2 rounded-lg bg-gradient-to-r from-amber-500 via-amber-600 to-[#7A2E21] text-white font-bold text-sm text-center mb-1"
             >
               Download App
+            </a>
+            <a
+              href="/docs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-2 py-1.5 text-sm text-slate-600 hover:text-slate-900"
+            >
+              Docs
+            </a>
+            <a
+              href="/support"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-2 py-1.5 text-sm text-slate-600 hover:text-slate-900"
+            >
+              Support
             </a>
             <a
               href="#contact"
@@ -1385,8 +1405,17 @@ export default function App() {
             <a href="#download" className="hover:text-slate-600 transition-colors">
               Download
             </a>
+            <a href="/docs" className="hover:text-slate-600 transition-colors">
+              Documentation
+            </a>
+            <a href="/support" className="hover:text-slate-600 transition-colors">
+              Support
+            </a>
+            <a href="/terms" className="hover:text-slate-600 transition-colors">
+              Terms
+            </a>
             <a href="/privacy" className="hover:text-slate-600 transition-colors">
-              Privacy Policy
+              Privacy
             </a>
           </div>
 

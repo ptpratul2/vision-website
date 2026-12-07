@@ -138,15 +138,22 @@ export default function PrivacyPolicyPage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-slate-100 py-8 px-4 text-center text-slate-500 text-sm">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-1 opacity-75">
-            <div className="w-5 h-5 flex items-center justify-center relative">
-              {/* <img src="/logo2.svg" alt="Vision Logo" className="w-full h-full object-contain grayscale" /> */}
-              <img src="/vision-logo.png" alt="Vision Logo" className="w-full h-full object-contain grayscale" />
-            </div>
-            <span className="font-bold leading-none ml-1">Vision</span>
+        <div className="max-w-4xl mx-auto flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href="/docs" className="hover:text-cyan-600 transition-colors">Documentation</Link>
+            <Link href="/support" className="hover:text-cyan-600 transition-colors">Support</Link>
+            <Link href="/terms" className="hover:text-cyan-600 transition-colors">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-cyan-600 transition-colors">Privacy Policy</Link>
           </div>
-          <div>© Octavision. All rights reserved.</div>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-1 opacity-75">
+              <div className="w-5 h-5 flex items-center justify-center relative">
+                <img src="/vision-logo.png" alt="Vision Logo" className="w-full h-full object-contain grayscale" />
+              </div>
+              <span className="font-bold leading-none ml-1">Vision</span>
+            </div>
+            <div>© Octavision. All rights reserved.</div>
+          </div>
         </div>
       </footer>
     </div>
