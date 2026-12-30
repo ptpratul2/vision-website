@@ -64,14 +64,35 @@ const RevealOnScroll = ({ children, delay = 0 }: { children: React.ReactNode, de
   );
 };
 
+const QR_STORES = {
+  android: {
+    label: 'Google Play',
+    description: 'Scan this QR code with your mobile camera to immediately download Vision from Google Play Store.',
+    qrSrc: '/qrcode.png',
+    qrAlt: 'Scan QR to download Vision on Google Play Store',
+    linkLabel: 'Play Store Link:',
+    linkText: 'Open on Google Play',
+    href: 'https://play.google.com/store/apps/details?id=in.octavision.vision',
+  },
+  ios: {
+    label: 'Apple App Store',
+    description: 'Scan this QR code with your mobile camera to immediately download Vision from the Apple App Store.',
+    qrSrc: '/qrcode-ios.png',
+    qrAlt: 'Scan QR to download Vision on Apple App Store',
+    linkLabel: 'App Store Link:',
+    linkText: 'Open on Apple App Store',
+    href: 'https://apps.apple.com/in/app/octavision-hr/id6843890818',
+  },
+} as const;
+
 export default function App() {
   const [isCheckedIn, setIsCheckedIn] = useState<boolean>(false);
   const [checkInTime, setCheckInTime] = useState<string | null>(null);
   const [phoneTab, setPhoneTab] = useState<string>('home');
   const [filterCategory, setFilterCategory] = useState<string>('all');
   const [showQrModal, setShowQrModal] = useState<boolean>(false);
+  const [qrPlatform, setQrPlatform] = useState<'android' | 'ios'>('android');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const [downloadToast, setDownloadToast] = useState<string | null>(null);
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -99,13 +120,6 @@ export default function App() {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
-
-  const triggerDownloadNotice = (platform: string) => {
-    setDownloadToast(`Coming soon! The ${platform} link will be available in the future.`);
-    setTimeout(() => {
-      setDownloadToast(null);
-    }, 3500);
-  };
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -297,14 +311,6 @@ export default function App() {
           to { opacity: 1; transform: translateY(0); }
         }
       `}} />
-      {/* Dynamic Notification Toast */}
-      {downloadToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-white border border-cyan-500/40 text-slate-900 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md animate-bounce">
-          <Download className="w-5 h-5 text-cyan-600 animate-pulse" />
-          <span className="text-sm font-medium">{downloadToast}</span>
-        </div>
-      )}
-
       {/* QR Code Modal */}
       {showQrModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
@@ -319,27 +325,46 @@ export default function App() {
               <QrCode className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 mb-1">Scan to Download</h3>
-            <p className="text-sm text-slate-400 mb-6">
-              Scan this QR code with your mobile camera to immediately download Vision from Google Play Store.
+            <p className="text-sm text-slate-400 mb-5">
+              {QR_STORES[qrPlatform].description}
             </p>
+
+            {/* Platform Pill Switcher */}
+            <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 mb-5">
+              {(['android', 'ios'] as const).map((platform) => (
+                <button
+                  key={platform}
+                  type="button"
+                  onClick={() => setQrPlatform(platform)}
+                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    qrPlatform === platform
+                      ? 'bg-white text-slate-900 shadow-sm'
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  {QR_STORES[platform].label}
+                </button>
+              ))}
+            </div>
+
             {/* Real QR Code */}
             <div className="bg-white p-4 rounded-xl inline-block mb-4 shadow-inner border border-slate-100">
               <img
-                src="/qrcode.png"
-                alt="Scan QR to download Vision on Google Play Store"
+                src={QR_STORES[qrPlatform].qrSrc}
+                alt={QR_STORES[qrPlatform].qrAlt}
                 className="w-48 h-48 mx-auto object-contain"
               />
             </div>
             <div className="text-xs text-slate-400 mb-2">Compatible with Android 8.0+ & iOS 14.0+</div>
             <div className="text-xs text-slate-500">
-              Play Store Link:{' '}
+              {QR_STORES[qrPlatform].linkLabel}{' '}
               <a
-                href="https://play.google.com/store/apps/details?id=in.octavision.vision"
+                href={QR_STORES[qrPlatform].href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cyan-600 font-semibold hover:underline"
               >
-                Open on Google Play
+                {QR_STORES[qrPlatform].linkText}
               </a>
             </div>
           </div>
@@ -602,15 +627,17 @@ export default function App() {
                 </div>
               </a>
 
-              <button
-                onClick={() => triggerDownloadNotice('iOS App Store')}
+              <a
+                href="https://apps.apple.com/in/app/octavision-hr/id6843890818"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto flex items-center justify-center px-6 py-3.5 rounded-xl bg-white border border-slate-300/80 hover:border-amber-500/50 text-slate-900 font-medium text-sm hover:bg-slate-100/80 transition-all shadow-md group"
               >
                 <div className="text-center sm:text-left">
                   <div className="text-[10px] text-slate-400 leading-tight uppercase tracking-wider">Download on</div>
                   <div className="text-sm font-semibold leading-none">Apple iOS Store</div>
                 </div>
-              </button>
+              </a>
 
               {/*
               <button
@@ -1282,12 +1309,14 @@ export default function App() {
               </div>
             </a>
 
-            <button
-              onClick={() => triggerDownloadNotice('iOS TestFlight / Store')}
+            <a
+              href="https://apps.apple.com/in/app/octavision-hr/id6843890818"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto flex items-center justify-center px-8 py-4 rounded-xl bg-white border border-slate-300 hover:border-slate-500 text-slate-900 font-bold text-sm transition-all shadow-md"
             >
               <span>Download iOS App</span>
-            </button>
+            </a>
 
             {/*
             <button
