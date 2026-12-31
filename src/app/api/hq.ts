@@ -1,4 +1,4 @@
-const HQ = "https://cnd.octavision.in/api/method/octavision_hq.registration.";
+const HQ = "https://vision.octavision.in/api/method/octavision_hq.registration.";
 
 function readError(data: { message?: string; _server_messages?: string; exception?: string }) {
   if (data._server_messages) {
