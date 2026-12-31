@@ -154,11 +154,15 @@ export default function DocsPage() {
             >
               Google Play Store
             </a>{' '}
-            (iOS availability per store listings on our{' '}
-            <Link href="/#download" className="text-cyan-600 hover:underline">
-              download section
-            </Link>
-            ).
+            or from the{' '}
+            <a
+              href="https://apps.apple.com/in/app/vision-hrms/id6843890818"
+              className="text-cyan-600 hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Apple App Store
+            </a>.
           </li>
           <li>Open the app and enter your <strong>company code</strong> exactly as shown after registration or in the Account portal.</li>
           <li>Sign in with credentials issued by your HR administrator.</li>

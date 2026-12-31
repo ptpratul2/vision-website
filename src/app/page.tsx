@@ -81,7 +81,7 @@ const QR_STORES = {
     qrAlt: 'Scan QR to download Vision on Apple App Store',
     linkLabel: 'App Store Link:',
     linkText: 'Open on Apple App Store',
-    href: 'https://apps.apple.com/in/app/octavision-hr/id6843890818',
+    href: 'https://apps.apple.com/in/app/vision-hrms/id6843890818',
   },
 } as const;
 
@@ -628,7 +628,7 @@ export default function App() {
               </a>
 
               <a
-                href="https://apps.apple.com/in/app/octavision-hr/id6843890818"
+                href="https://apps.apple.com/in/app/vision-hrms/id6843890818"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto flex items-center justify-center px-6 py-3.5 rounded-xl bg-white border border-slate-300/80 hover:border-amber-500/50 text-slate-900 font-medium text-sm hover:bg-slate-100/80 transition-all shadow-md group"
@@ -1310,7 +1310,7 @@ export default function App() {
             </a>
 
             <a
-              href="https://apps.apple.com/in/app/octavision-hr/id6843890818"
+              href="https://apps.apple.com/in/app/vision-hrms/id6843890818"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto flex items-center justify-center px-8 py-4 rounded-xl bg-white border border-slate-300 hover:border-slate-500 text-slate-900 font-bold text-sm transition-all shadow-md"
